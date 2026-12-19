@@ -11,21 +11,27 @@ class Solution:
         if(not head or not head.next):
             return head
         else:
-            newHead=ListNode(-1)
-            temp1=newHead
-            temp2=head
-            while(temp2):
-                if(temp2.val<x):
-                    temp1.next=ListNode(temp2.val)
+            lowerValueNodes=ListNode(-1)
+            higherValueNodes=ListNode(-1)
+            temp=head
+            temp1=lowerValueNodes
+            temp2=higherValueNodes
+            while(temp):
+                if(temp.val<x):
+                    temp1.next=temp
                     temp1=temp1.next
-                temp2=temp2.next
-            temp2=head
-            while(temp2):
-                if(temp2.val>=x):
-                    temp1.next=ListNode(temp2.val)
-                    temp1=temp1.next
-                temp2=temp2.next
-            return newHead.next    
+                    temp=temp.next
+                    temp1.next=None
+                else:
+                    temp2.next=temp
+                    temp2=temp2.next
+                    temp=temp.next
+                    temp2.next=None
+            temp1.next=higherValueNodes.next
+            return lowerValueNodes.next     
+
+
+
 
 
 

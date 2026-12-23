@@ -8,26 +8,28 @@
 #         self.next = next
 class Solution:
     def mergeTwoLists(self, list1: ListNode | None, list2: ListNode | None) -> ListNode | None:
-        head=ListNode(-1)
-        temp=head
-        while(list1!= None and list2!=None):
-            if(list1.val<list2.val):
-                temp.next=ListNode(list1.val)
-                temp=temp.next
-                list1=list1.next
+        temp1=list1
+        temp2=list2
+        newHead=ListNode(-1)
+        newTemp=newHead
+        while(temp1 and temp2):
+            if(temp1.val<temp2.val):
+                newTemp.next=temp1
+                temp1=temp1.next
+                newTemp=newTemp.next
+                newTemp.next=None
             else:
-                temp.next=ListNode(list2.val)
-                temp=temp.next
-                list2=list2.next
-        while(list1!=None):
-            temp.next=ListNode(list1.val)
-            temp=temp.next
-            list1=list1.next
-        while(list2!=None):
-            temp.next=ListNode(list2.val)
-            temp=temp.next  
-            list2=list2.next
-        return head.next    
+                newTemp.next=temp2
+                temp2=temp2.next
+                newTemp=newTemp.next
+                newTemp.next=None
+        while(temp1):
+            newTemp.next=temp1
+            break
+        while(temp2):
+            newTemp.next=temp2
+            break
+        return newHead.next    
 
 
 

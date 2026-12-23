@@ -23,8 +23,8 @@ class Solution:
             else:
                 newTemp.next=temp
                 newTemp=newTemp.next
+                prev=temp
                 temp=temp.next
                 newTemp.next=None
-                prev=newTemp
         return newNode.next                    
         

@@ -8,17 +8,17 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def solve(self,root:TreeNode,maxD:list[int])->int:
+    maxD=0
+    def solve(self,root:TreeNode)->int:
         if(not root):
             return 0
-        left=self.solve(root.left,maxD)
-        right=self.solve(root.right,maxD)
-        maxD[0]=max(left+right,maxD[0])
+        left=self.solve(root.left)
+        right=self.solve(root.right)
+        self.maxD=max(left+right,self.maxD)
         return max(left,right)+1    
     def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:
         if(not root):
             return 0
-        maxD=[0]    
-        self.solve(root,maxD)  
-        return maxD[0] 
+        self.solve(root)  
+        return self.maxD
         

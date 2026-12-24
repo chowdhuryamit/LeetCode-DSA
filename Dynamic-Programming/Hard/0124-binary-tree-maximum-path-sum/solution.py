@@ -8,19 +8,17 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    maxP=0
-    minN=-float("inf")
+    maxP=-float("inf")
     def solve(self,root:TreeNode)->None:
         if(not root):
             return 0
-        left=self.solve(root.left)
-        right=self.solve(root.right)
-        self.maxP=max(self.maxP,left+right+root.val,root.val,left+root.val,right+root.val)
-        self.minN=max(self.minN,root.val)
-        return max(left,right,0)+root.val    
+        left=max(0,self.solve(root.left))
+        right=max(0,self.solve(root.right))
+        self.maxP=max(self.maxP,left+right+root.val)
+        return max(left,right)+root.val  
     def maxPathSum(self, root: TreeNode | None) -> int:
         if(not root):
             return 0
         self.solve(root)
-        return self.maxP if self.maxP else self.minN   
+        return self.maxP   
         

@@ -8,14 +8,19 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def solve(self,root:TreeNode,ans:list)->None:
+    def solve(self,root:TreeNode,preorder:list,postorder:list,inorder:list)->None:
         if(not root):
             return
-        self.solve(root.left,ans)
-        self.solve(root.right,ans)
-        ans.append(root.val)    
+        preorder.append(root.val)
+        self.solve(root.left,preorder,postorder,inorder)
+        inorder.append(root.val)
+        self.solve(root.right,preorder,postorder,inorder)
+        postorder.append(root.val)    
     def postorderTraversal(self, root: TreeNode | None) -> list[int]:
-        ans=[]
-        self.solve(root,ans)
-        return ans
+        preorder,postorder,inorder=[],[],[]
+        self.solve(root,preorder,postorder,inorder)
+        print(preorder)
+        print(postorder)
+        print(inorder)
+        return postorder
         

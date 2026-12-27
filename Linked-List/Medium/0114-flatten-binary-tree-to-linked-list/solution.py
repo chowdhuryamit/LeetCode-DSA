@@ -9,16 +9,14 @@
 #         self.right = right
 class Solution:
     prev=None
-    def BuildLinkedList(self,root):
-        if(not root):
-            return None
-        self.BuildLinkedList(root.right)
-        self.BuildLinkedList(root.left)
-        root.right=self.prev
-        root.left=None
-        self.prev=root  
     def flatten(self, root: TreeNode | None) -> None:
         if(not root):
-            return root
-        self.BuildLinkedList(root)    
+            return None
+        self.flatten(root.right)
+        self.flatten(root.left)
+        root.right=self.prev
+        root.left=None
+        self.prev=root
+
+
         

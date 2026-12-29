@@ -15,13 +15,9 @@ class Solution:
             if(not root.left and not root.right):
                 return None
             elif(not root.right):
-                temp=root.left
-                root.left=None
-                return temp
+                return root.left
             elif(not root.left):
-                temp=root.right
-                root.right=None
-                return temp    
+                return root.right   
             else:
                 tempRoot=root.right
                 tempLeft=tempRoot.left

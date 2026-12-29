@@ -9,7 +9,7 @@
 #         self.right = right
 class Solution:
     def solve(self,root,ans):
-        if(not root):
+        if(not root or ans[0]!=-1):
             return
         self.solve(root.left,ans)    
         if(ans[1]>0):
